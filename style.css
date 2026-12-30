@@ -1,0 +1,246 @@
+@font-face {
+  font-family: Inter;
+  src: url('assets/fonts/inter.woff') format('woff');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #fff;
+  --text: #434345;
+  --strong: #303033;
+  --subtle: #68686b;
+  --line: #e7e6e5;
+  --link: #873a49;
+  --tab: #f6f5f4;
+  --tab-line: #dedcda;
+  --counter: #ecebea;
+  --header: 56px;
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 20px);
+}
+:root[data-theme="dark"] {
+  --paper: #1c1c1d;
+  --text: #dedddd;
+  --strong: #f8f7f7;
+  --subtle: #bab9b9;
+  --line: #3c3b3b;
+  --link: #edabb6;
+  --tab: #302f2f;
+  --tab-line: #4e4c4c;
+  --counter: #424040;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box }
+[hidden], html[lang=en] [lang=zh], html[lang=zh] [lang=en], .symbols { display: none !important }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 440 15px/1.6 Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.009em;
+}
+h1, h2, h3, p, ul { margin: 0 }
+h1, h2, h3, strong { color: var(--strong); font-weight: 680 }
+ul { padding-left: 28px }
+li { padding-left: 2px }
+li::marker { color: var(--subtle); font-size: .94em }
+button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+a { color: inherit; text-decoration: none }
+a:hover, button:hover { color: var(--link) }
+main a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+main a:hover { color: var(--strong) }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px }
+.icon {
+  width: 1.12em;
+  height: 1.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.container { width: min(1240px, 89%); margin: 0 auto }
+.skip { position: fixed; top: -5em; left: 12px; z-index: 5; background: var(--paper); padding: 8px }
+.skip:focus { top: 5px }
+
+/* Compact masthead */
+.masthead { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--line); background: var(--paper) }
+.bar, nav, .tools { display: flex; align-items: center }
+.bar { height: var(--header); gap: 30px; position: relative; font-size: 14.5px }
+.home { font-weight: 710; color: var(--strong) }
+nav { gap: 24px; font-weight: 510 }
+nav a, .home { display: flex; align-items: center; height: var(--header) }
+nav a:hover { text-decoration: underline; text-underline-offset: 5px }
+.tools { margin-left: auto; gap: 12px; color: var(--subtle) }
+.tools button { min-width: 28px; min-height: 36px; font-size: 13px }
+.tools .icon { width: 17px; height: 17px }
+#menu { display: none }
+
+/* Profile and text */
+.layout { display: grid; grid-template-columns: 229px minmax(0, 1fr); gap: clamp(32px, 3.2vw, 52px); padding: 29px 0 52px }
+.profile { align-self: start; position: sticky; top: calc(var(--header) + 29px) }
+h1 { font-size: 25px; line-height: 1.24; letter-spacing: -.035em; font-weight: 710 }
+h1 span { display: inline-block; font-size: 16px; font-weight: 530; letter-spacing: .04em; margin-left: 3px; white-space: nowrap }
+.school { margin-top: 6px }
+.mobile-city { display: none }
+.contacts { list-style: none; padding: 0; margin-top: 18px; font-size: 14px }
+.contacts li, .contacts a { display: flex; align-items: center; gap: 9px }
+.contacts li { padding: 0; min-height: 31px }
+.contacts .icon { width: 16px; height: 16px }
+.contacts .address { gap: 3px }
+#copy { padding: 6px; color: var(--subtle); opacity: 0 }
+#copy .icon { width: 14px; height: 14px }
+.address:hover #copy, #copy:focus-visible { opacity: 1 }
+#copy:hover { color: var(--link) }
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--strong);
+  color: var(--paper);
+  font-size: 13px;
+  padding: 7px 16px;
+  border-radius: 6px;
+}
+#about-me { font-size: 15.5px; line-height: 1.64 }
+#about-me p + p { margin-top: 7px }
+#about-me strong { font-weight: 580 }
+section + section { margin-top: 28px }
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: -.027em;
+  padding-bottom: 9px;
+}
+h2 [aria-hidden] { font-size: .92em }
+html[lang=zh] h2 { font-size: 20px; letter-spacing: 0 }
+
+/* A single bibliography shared by both views */
+.filters { display: flex; align-items: center; gap: 5px; padding: 9px 0; border-bottom: 1px solid var(--line) }
+.filters button {
+  font-size: 13px;
+  line-height: 1.45;
+  gap: 8px;
+  font-weight: 530;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+.filters button[aria-pressed=true] {
+  font-weight: 660;
+  color: var(--strong);
+  background: var(--tab);
+  border-color: var(--tab-line);
+}
+.count {
+  min-width: 19px;
+  padding: 1px 5px;
+  border-radius: 10px;
+  background: var(--counter);
+  color: var(--subtle);
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 610;
+}
+[aria-pressed=true] .count { background: var(--text); color: var(--paper) }
+#papers { margin-top: 21px }
+#papers li { margin-top: 21px; line-height: 1.55 }
+h3 { font-size: 15.5px; line-height: 1.5; font-weight: 665; letter-spacing: -.014em; text-wrap: pretty }
+h3 a { font-size: 14px; font-weight: 480; white-space: nowrap; margin-inline-start: 3px }
+.authors, .venue { font-size: 14.5px; margin-top: 5px; text-wrap: pretty }
+.authors strong { white-space: nowrap }
+.venue { font-weight: 540 }
+.venue span { color: var(--subtle); font-weight: 420 }
+#news ul, #education ul { margin-top: 12px }
+#news li + li, #education li + li { margin-top: 6px }
+#news time { display: inline-block; width: 5em; color: var(--subtle); font-size: .94em; font-variant-numeric: tabular-nums }
+#news li { display: grid; grid-template-columns: 5em 1fr; align-items: baseline; padding-left: 0 }
+#news ul { padding-left: 0 }
+#news strong { font-weight: 610 }
+#papers li:target h3 { color: var(--link) }
+footer { display: flex; justify-content: space-between; color: var(--subtle); font-size: 12.5px; padding: 17px 0; border-top: 1px solid var(--line) }
+footer a { display: flex; align-items: center; gap: 4px }
+
+@media (hover: none) {
+  #copy { opacity: 1 }
+}
+@media (max-width: 1160px) {
+  .container { width: 92% }
+  .layout { gap: 24px }
+}
+@media (max-width: 860px) {
+  .container { width: min(90%, 730px) }
+  .layout { display: block; padding: 24px 0 40px }
+  .profile { position: static; padding-bottom: 18px; margin-bottom: 19px; border-bottom: 1px solid var(--line) }
+  .mobile-city { display: inline }
+  .contacts li:first-child { display: none }
+  .contacts { display: flex; gap: 3px 22px; flex-wrap: wrap; margin-top: 12px }
+  .contacts li { min-height: 26px }
+  .contacts li, .contacts a { gap: 6px }
+  .bar { gap: 23px }
+  nav { gap: 18px }
+  section + section { margin-top: 23px }
+}
+@media (max-width: 700px) {
+  :root { --header: 51px }
+  .tools { gap: 9px }
+  .tools #menu { display: flex; margin-right: -4px }
+  #menu .icon { width: 21px; height: 21px }
+  nav { display: none; position: absolute; top: 100%; left: -5.55%; right: -5.55%; padding: 4px 5% 10px; background: var(--paper); border-bottom: 1px solid var(--line) }
+  nav.open { display: block }
+  nav a { height: 42px }
+  h1 { font-size: 23px }
+  .school { margin-top: 3px }
+  .contacts { gap: 6px 18px; font-size: 13.5px }
+  .address { order: -1; flex-basis: 100% }
+  #copy { opacity: 1 }
+  #about-me, #education, #news { font-size: 14.5px }
+  #news li { grid-template-columns: 4.5em 1fr }
+  h2 { font-size: 20px }
+  ul { padding-left: 18px }
+  .filters { gap: 2px }
+  .filters button { padding: 8px 9px; font-size: 12px; gap: 5px }
+  .count { font-size: 10px; min-width: 17px; padding-inline: 4px }
+  #papers, #papers li { margin-top: 18px }
+  h3 { font-size: 15px }
+  h3 a { font-size: 13.5px }
+  .authors, .venue { font-size: 14px; margin-top: 4px }
+}
+@media (max-width: 366px) {
+  .filters button { font-size: 11.5px; padding-inline: 5px }
+  .contacts { gap: 5px 10px; font-size: 12.5px }
+  .contacts a { gap: 4px }
+  .contacts .icon { width: 14px; height: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+}
+@media print {
+  .masthead, #copy, .filters, footer, #notice { display: none }
+  .layout { display: block; padding: 0 }
+  .profile { position: static; margin-bottom: 18px }
+  .contacts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px }
+  #papers li, #education { break-inside: avoid }
+}
