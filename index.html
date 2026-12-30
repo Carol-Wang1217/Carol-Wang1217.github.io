@@ -7,7 +7,7 @@
   <title>Yiqing Wang · 王一晴 | Beihang University</title>
   <link rel="canonical" href="https://carol-wang1217.github.io/">
   <link rel="icon" href="assets/monogram.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <noscript>
     <style>
       button, .filters { display: none !important }
@@ -24,7 +24,7 @@
       if (localStorage.getItem('yw-lang') === 'zh') document.documentElement.lang = 'zh';
     } catch {}
   </script>
-  <script defer src="site.js?v=3"></script>
+  <script defer src="site.js?v=4"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -114,67 +114,34 @@
       </div>
       <ul id="papers" role="list">
         <li id="stride" class="first-author">
-          <div class="meta">
-            <p class="venue"><span>ASPLOS 2027</span> <span class="tier">CCF A</span></p>
-          </div>
-          <div class="entry">
-            <h3>STRIDE: Decoupling Training Dependencies from GPU Execution in Temporal Graph Networks</h3>
-            <p class="summary"><span lang="en">STRIDE combines GPU work across batches by sharing model weights while still updating node states after each batch.</span><span lang="zh">STRIDE 让多个批次共享模型参数，使 GPU 能合并跨批次计算，同时逐批更新节点状态。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Kejie Ma</span>, <span>Chenhao Xie</span>, <span>Qingxiao Sun</span>, <span>Depei Qian</span></p>
-          </div>
+          <h3><span class="paper-title">STRIDE: Decoupling Training Dependencies from GPU Execution in Temporal Graph Networks</span>&nbsp;<span class="venue">ASPLOS 2027 <span class="tier">(CCF A)</span></span></h3>
+          <p class="summary"><span lang="en">STRIDE combines GPU work across batches by sharing model weights while still updating node states after each batch.</span><span lang="zh">STRIDE 让多个批次共享模型参数，使 GPU 能合并跨批次计算，同时逐批更新节点状态。</span></p>
+          <div class="byline"><p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Kejie Ma</span>, <span>Chenhao Xie</span>, <span>Qingxiao Sun</span>, <span>Depei Qian</span></p></div>
         </li>
         <li id="tide" class="first-author">
-          <div class="meta">
-            <p class="venue"><span>PPoPP 2027</span> <span class="tier">CCF A</span></p>
-          </div>
-          <div class="entry">
-            <h3>Exploiting Temporal Heterogeneity in Distributed Temporal Graph Network Training</h3>
-            <p class="summary"><span lang="en">TIDE tracks how dependencies change across events and epochs, relaxing weak ones so more batches run in parallel across GPUs.</span><span lang="zh">TIDE 跟踪批次间依赖随事件流和训练轮次的变化，放宽较弱的依赖约束，让多张 GPU 并行处理更多批次。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Kejie Ma</span>, <span>Qingxiao Sun</span>, <span>Dan Huang</span>, <span>Xin You</span>, <span>Chenhao Xie</span>, <span>Depei Qian</span></p>
-          </div>
+          <h3><span class="paper-title">Exploiting Temporal Heterogeneity in Distributed Temporal Graph Network Training</span>&nbsp;<span class="venue">PPoPP 2027 <span class="tier">(CCF A)</span></span></h3>
+          <p class="summary"><span lang="en">TIDE tracks how dependencies change across events and epochs, relaxing weak ones so more batches run in parallel across GPUs.</span><span lang="zh">TIDE 跟踪批次间依赖随事件流和训练轮次的变化，放宽较弱的依赖约束，让多张 GPU 并行处理更多批次。</span></p>
+          <div class="byline"><p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Kejie Ma</span>, <span>Qingxiao Sun</span>, <span>Dan Huang</span>, <span>Xin You</span>, <span>Chenhao Xie</span>, <span>Depei Qian</span></p></div>
         </li>
         <li id="spg">
-          <div class="meta">
-            <p class="venue"><span>SC 2026</span> <span class="tier">CCF A</span></p>
-            <a class="paper-link" aria-label="Paper · SC 2026" href="https://www.computer.org/csdl/proceedings-article/sc/2026/478900c247/2lkuB2Lopa0"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="entry">
-            <h3>Towards High-Performance Sparse Graph Attention on Dense Tensor Core Units</h3>
-            <p class="summary"><span lang="en">SpG-Attention packs sparse graph connections into compact tiles that GPU Tensor Cores can process as dense matrices.</span><span lang="zh">SpG-Attention 将稀疏的图连接重排为紧凑的矩阵块，利用 Tensor Core 加速图注意力计算。</span></p>
-            <p class="authors"><span>Kejie Ma</span>, <span>Hailong Yang</span>, <span>Qingxiao Sun</span>, <strong>Yiqing Wang</strong>, <span>Kaige Zhang</span>, <span>Kelun Lei</span>, <span>Baojian Zhou</span>, <span>Jose Flich</span>, <span>Depei Qian</span></p>
-          </div>
+          <h3><span class="paper-title">Towards High-Performance Sparse Graph Attention on Dense Tensor Core Units</span>&nbsp;<span class="venue">SC 2026 <span class="tier">(CCF A)</span></span></h3>
+          <p class="summary"><span lang="en">SpG-Attention packs sparse graph connections into compact tiles that GPU Tensor Cores can process as dense matrices.</span><span lang="zh">SpG-Attention 将稀疏的图连接重排为紧凑的矩阵块，利用 Tensor Core 加速图注意力计算。</span></p>
+          <div class="byline"><p class="authors"><span>Kejie Ma</span>, <span>Hailong Yang</span>, <span>Qingxiao Sun</span>, <strong>Yiqing Wang</strong>, <span>Kaige Zhang</span>, <span>Kelun Lei</span>, <span>Baojian Zhou</span>, <span>Jose Flich</span>, <span>Depei Qian</span></p> <a class="paper-link" aria-label="Paper · SC 2026" href="https://www.computer.org/csdl/proceedings-article/sc/2026/478900c247/2lkuB2Lopa0"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </li>
         <li id="ica3pp-2026" class="first-author">
-          <div class="meta">
-            <p class="venue"><span>ICA3PP 2026</span> <span class="tier">CCF C</span></p>
-          </div>
-          <div class="entry">
-            <h3>Adaptive Priority-based Task Scheduling for Heterogeneous Hardware</h3>
-            <p class="summary"><span lang="en">As the ready queue grows, INSPIRIT shifts priority from tasks that unblock others quickly to those that enable more parallel work.</span><span lang="zh">INSPIRIT 根据就绪队列长度调整优先级，队列短时尽快释放新任务，队列长时优先提高后续并行度。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, <span>Qingxiao Sun</span>, <span>Xin You</span>, <span>Zhibo Xuan</span>, <span>Chenhao Xie</span>, <span>Julio Sahuquillo Borrás</span>, <span>Hailong Yang</span></p>
-          </div>
+          <h3><span class="paper-title">Adaptive Priority-based Task Scheduling for Heterogeneous Hardware</span>&nbsp;<span class="venue">ICA3PP 2026 <span class="tier">(CCF C)</span></span></h3>
+          <p class="summary"><span lang="en">As the ready queue grows, INSPIRIT shifts priority from tasks that unblock others quickly to those that enable more parallel work.</span><span lang="zh">INSPIRIT 根据就绪队列长度调整优先级，队列短时尽快释放新任务，队列长时优先提高后续并行度。</span></p>
+          <div class="byline"><p class="authors"><strong>Yiqing Wang</strong>, <span>Qingxiao Sun</span>, <span>Xin You</span>, <span>Zhibo Xuan</span>, <span>Chenhao Xie</span>, <span>Julio Sahuquillo Borrás</span>, <span>Hailong Yang</span></p></div>
         </li>
         <li id="pulse" class="first-author">
-          <div class="meta">
-            <p class="venue"><span>ASPLOS 2026</span> <span class="tier">CCF A</span></p>
-            <a class="paper-link" aria-label="Paper · ASPLOS 2026" href="https://doi.org/10.1145/3779212.3790157"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="entry">
-            <h3>Efficient Temporal Graph Network Training via Unified Redundancy Elimination</h3>
-            <p class="summary"><span lang="en">PULSE reuses node, edge, and time data shared by distinct events to reduce redundant computation, storage, and transfers.</span><span lang="zh">PULSE 在不同图事件间复用相同的节点、边和时间信息，减少重复计算、存储和 CPU–GPU 数据传输。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Kejie Ma</span>, <span>Enze Yu</span>, <span>Pengbo Wang</span>, <span>Xin You</span>, <span>Qingxiao Sun</span>, <span>Chenhao Xie</span>, <span>Zhongzhi Luan</span>, <span>Yi Liu</span>, <span>Depei Qian</span></p>
-          </div>
+          <h3><span class="paper-title">Efficient Temporal Graph Network Training via Unified Redundancy Elimination</span>&nbsp;<span class="venue">ASPLOS 2026 <span class="tier">(CCF A)</span></span></h3>
+          <p class="summary"><span lang="en">PULSE reuses node, edge, and time data shared by distinct events to reduce redundant computation, storage, and transfers.</span><span lang="zh">PULSE 在不同图事件间复用相同的节点、边和时间信息，减少重复计算、存储和 CPU–GPU 数据传输。</span></p>
+          <div class="byline"><p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Kejie Ma</span>, <span>Enze Yu</span>, <span>Pengbo Wang</span>, <span>Xin You</span>, <span>Qingxiao Sun</span>, <span>Chenhao Xie</span>, <span>Zhongzhi Luan</span>, <span>Yi Liu</span>, <span>Depei Qian</span></p> <a class="paper-link" aria-label="Paper · ASPLOS 2026" href="https://doi.org/10.1145/3779212.3790157"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </li>
         <li id="aperture" class="first-author">
-          <div class="meta">
-            <p class="venue"><span>PPoPP 2026</span> <span class="tier">CCF A</span></p>
-            <a class="paper-link" aria-label="Paper · PPoPP 2026" href="https://doi.org/10.1145/3774934.3786450"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="entry">
-            <h3>APERTURE: Algorithm-System Co-optimization for Temporal Graph Network Inference</h3>
-            <p class="summary"><span lang="en">APERTURE updates node memory in time order and runs neighborhood aggregation for different time steps in parallel.</span><span lang="zh">APERTURE 按时间顺序更新节点记忆，同时让多个时间步的邻居聚合并行执行。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Qingxiao Sun</span>, <span>Kejie Ma</span>, <span>Kaige Zhang</span>, <span>Chenhao Xie</span>, <span>Depei Qian</span></p>
-          </div>
+          <h3><span class="paper-title">APERTURE: Algorithm-System Co-optimization for Temporal Graph Network Inference</span>&nbsp;<span class="venue">PPoPP 2026 <span class="tier">(CCF A)</span></span></h3>
+          <p class="summary"><span lang="en">APERTURE updates node memory in time order and runs neighborhood aggregation for different time steps in parallel.</span><span lang="zh">APERTURE 按时间顺序更新节点记忆，同时让多个时间步的邻居聚合并行执行。</span></p>
+          <div class="byline"><p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Qingxiao Sun</span>, <span>Kejie Ma</span>, <span>Kaige Zhang</span>, <span>Chenhao Xie</span>, <span>Depei Qian</span></p> <a class="paper-link" aria-label="Paper · PPoPP 2026" href="https://doi.org/10.1145/3774934.3786450"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </li>
       </ul>
     </section>

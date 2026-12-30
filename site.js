@@ -65,7 +65,7 @@ function updateLabels() {
   label($('.home'), 'Homepage', '主页');
   $('#nav').setAttribute('aria-label', zh() ? '主导航' : 'Main');
   for (const link of document.querySelectorAll('.paper-link')) {
-    const venue = link.parentElement.querySelector('.venue span').textContent;
+    const venue = link.closest('li').querySelector('.venue').firstChild.textContent.trim();
     link.setAttribute('aria-label', (zh() ? '论文' : 'Paper') + ' · ' + venue);
   }
   label($('#menu'), 'Navigation menu', '导航菜单');
