@@ -15,8 +15,8 @@
   --accent: #254eaf;
   --dot: #679ae0;
   --tint: #e9eefb;
-  --display: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
-  --header: 66px;
+  --sans: "Trebuchet MS", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", Inter, sans-serif;
+  --header: 60px;
   --rail: clamp(152px, 16.5vw, 198px);
   --pad: clamp(22px, 5vw, 76px);
   color-scheme: light;
@@ -42,15 +42,13 @@ body {
   margin: 0;
   color: var(--body);
   background: var(--paper);
-  font: 410 16px/1.6 Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  letter-spacing: -.012em;
-  -webkit-font-smoothing: antialiased;
+  font: 400 15px/1.5 var(--sans);
 }
 h1, h2, h3, p, ul { margin: 0 }
 ul { list-style: none; padding: 0 }
 h1, h2, h3, strong { color: var(--ink) }
-strong { font-weight: 610 }
-h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.1 }
+strong { font-weight: 700 }
+h1, h2 { font-weight: 700; line-height: 1.2 }
 a, button { color: inherit; transition: color .16s ease, text-decoration-color .16s ease }
 a { text-decoration: none; text-underline-offset: .23em }
 button {
@@ -94,46 +92,46 @@ a:hover, button:hover { color: var(--accent) }
 .bar { position: relative; height: var(--header); gap: 42px }
 .home { color: var(--accent) }
 .mark { width: 37px; height: 30px }
-nav { gap: 30px; font: 500 14px/1.3 Inter, "PingFang SC", sans-serif; color: var(--body) }
+nav { gap: 28px; color: var(--body) }
 nav a { display: flex; align-items: center; height: var(--header); position: relative }
 nav a:hover, nav a[aria-current] { color: var(--accent) }
 nav a[aria-current]::after { content:""; height: 2px; background: currentColor; position: absolute; bottom: -1px; width: 100% }
 .tools { margin-left: auto; gap: 12px; color: var(--body) }
-.tools button { min-width: 32px; min-height: 38px; font-size: 13px; font-weight: 540 }
+.tools button { min-width: 32px; min-height: 38px; font-size: 14px }
 .tools button .icon { width: 18px; height: 18px }
 .place { font-size: 13px; gap: 6px; color: var(--quiet); margin-right: 4px }
 .place::after { content:""; height: 15px; width: 1px; background: var(--hairline); margin-left: 17px }
 #menu { display: none }
 
 /* Title and research statement */
-#about-me { position: relative; padding-block: clamp(41px, 4.2vw, 61px) clamp(34px, 3.5vw, 52px) }
+#about-me { position: relative; padding-block: clamp(30px, 3.3vw, 44px) clamp(28px, 3vw, 38px) }
 .profile { width: 67%; position: relative; z-index: 1 }
-h1 { font-size: clamp(50px, 5.4vw, 72px); letter-spacing: -.055em; margin: 0 0 21px }
+h1 { font-size: clamp(36px, 3.7vw, 42px); letter-spacing: -.028em; margin-bottom: 15px }
 h1 span {
   display: inline-block;
   color: var(--accent);
   margin-left: .29em;
-  font: 500 .375em/1.25 "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  font-size: .5em;
+  font-weight: 500;
   letter-spacing: .07em;
-  vertical-align: .17em;
+  vertical-align: .1em;
 }
-.profile p { font-size: 16.5px; line-height: 1.72; text-wrap: pretty }
-.profile p + p { margin-top: 3px; text-wrap: balance }
+.profile p { max-width: 95%; text-wrap: pretty }
+.profile p + p { margin-top: .5em; text-wrap: balance }
 .profile p a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule) }
 .profile p a:hover { text-decoration-color: currentColor }
-.profile strong { font-weight: 590 }
 @media (min-width: 701px) { .profile [lang=en] strong { white-space: nowrap } }
 .art {
   position: absolute;
-  width: 33%;
-  right: 0;
+  width: 27%;
+  right: 3%;
   top: 6%;
   bottom: 6%;
   background: url("assets/flow.svg") center / contain no-repeat;
   pointer-events: none;
 }
 [data-theme=dark] .art { filter: brightness(1.68) saturate(.76) }
-.contacts { flex-wrap: wrap; gap: 8px 23px; margin-top: 21px; color: var(--ink); font-size: 14px; font-weight: 485 }
+.contacts { flex-wrap: wrap; gap: 8px 23px; margin-top: 14px; color: var(--ink) }
 .contacts a { min-height: 32px; gap: 7px }
 .contacts a .icon { width: 16px; height: 16px; color: var(--accent) }
 .contacts .address { gap: 3px }
@@ -153,44 +151,39 @@ h1 span {
 }
 
 /* Dates align across the news and education sections. */
-h2 { font-size: 33px; letter-spacing: -.035em }
-html[lang=zh] h2 { font-size: 27px; font-weight: 600; letter-spacing: .015em }
+h2 { font-size: 21px }
+html[lang=zh] h2 { letter-spacing: .015em }
 #news, #education { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr) }
-#news, #education { padding-block: 27px 29px; border-top: 1px solid var(--rule) }
+#news, #education { padding-block: 22px 23px; border-top: 1px solid var(--rule) }
 #news h2, #education h2 { align-self: start }
-#news ul, #education ul { display: grid; gap: 6px; font-size: 15px; padding-top: 4px }
+#news ul, #education ul { display: grid; gap: .5em }
 #news li { display: grid; grid-template-columns: 92px 1fr; align-items: baseline }
-#news time { font: 13px/1.6 ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--quiet); letter-spacing: .015em }
-#news strong { font-weight: 595 }
-#education { padding-block: 35px 44px }
+#news time { font-variant-numeric: tabular-nums; color: var(--quiet) }
+#education { padding-block: 25px 32px }
 #education li > span { display: grid; grid-template-columns: 140px 1fr; align-items: baseline }
 #education strong { font-variant-numeric: tabular-nums }
 
 /* One row per paper, with a single source for local and public views. */
-#publications { border-top: 1px solid var(--rule); padding-top: 32px; margin-bottom: 12px }
-#pub-heading { padding-bottom: 21px }
-#papers > li { padding-block: 23px 25px; border-top: 1px solid var(--hairline) }
-h3 { font-weight: 635; font-size: 19px; line-height: 1.4; letter-spacing: -.022em; text-wrap: balance }
+#publications { border-top: 1px solid var(--rule); padding-top: 23px; margin-bottom: 6px }
+#pub-heading { padding-bottom: 14px }
+#papers > li { padding-block: 18px 20px; border-top: 1px solid var(--hairline) }
+h3 { font-size: 1em; font-weight: 700; text-wrap: balance }
 #papers li:target .paper-title { color: var(--accent) }
 .venue {
   margin-left: 6px;
-  font-size: 15px;
-  font-weight: 620;
-  letter-spacing: -.01em;
   white-space: nowrap;
   color: var(--accent);
 }
-.tier { font-size: .93em; font-weight: 490; color: var(--quiet) }
-.summary { margin-top: 7px; font-size: 15.5px; line-height: 1.58; text-wrap: pretty }
-.byline { color: var(--quiet); font-size: 13.5px; line-height: 1.68; margin-top: 8px; text-wrap: pretty }
+.tier { font-weight: 400; color: var(--quiet) }
+.summary, .byline { margin-top: .5em; text-wrap: pretty }
+.byline { color: var(--quiet) }
 .authors { display: inline }
 .authors > * { white-space: nowrap }
-.authors strong { font-weight: 625 }
-.paper-link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 540; margin-left: 8px }
+.paper-link { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); margin-left: 8px }
 .paper-link .icon { height: 13px; width: 13px; stroke-width: 2 }
 .paper-link:hover { text-decoration: underline }
 .filters { display: flex; gap: 18px; margin: -3px 0 12px; font-size: 13px }
-.filters button { gap: 6px; font-weight: 530; min-height: 34px; border-bottom: 2px solid transparent }
+.filters button { gap: 6px; min-height: 34px; border-bottom: 2px solid transparent }
 .filters button[aria-pressed=true] { border-color: currentColor; color: var(--accent) }
 .count { color: var(--quiet); font-variant-numeric: tabular-nums; font-size: 12px }
 footer { justify-content: space-between; border-top: 1px solid var(--rule); padding: 20px 0 28px; color: var(--quiet); font-size: 13px }
@@ -198,10 +191,8 @@ footer a { gap: 5px }
 
 @media (max-width: 1070px) {
   .profile { width: 68% }
-  .profile p { font-size: 16px }
-  .contacts { font-size: 13.5px; column-gap: 16px }
-  .art { width: 31% }
-  h3 { font-size: 18px }
+  .contacts { font-size: 14px; column-gap: 16px }
+  .art { right: 1%; width: 29% }
 }
 @media (max-width: 950px) {
   .profile { width: 100% }
@@ -219,9 +210,6 @@ footer a { gap: 5px }
   .place::after { margin-left: 9px }
   .profile p { max-width: 100% }
   .art { display: none }
-  h2 { font-size: 29px }
-  h3 { font-size: 17.5px }
-  .summary { font-size: 14.5px }
 }
 @media (max-width: 700px) {
   :root { --header: 58px; --pad: clamp(18px, 5.5vw, 30px) }
@@ -237,28 +225,21 @@ footer a { gap: 5px }
   nav.open { display: block }
   nav a { height: 44px; font-size: 15px }
   nav a[aria-current]::after { display: none }
-  #about-me { padding-block: 35px 28px }
-  h1 { font-size: clamp(39px, 10.7vw, 54px); margin-bottom: 17px }
-  h1 span { font-size: .4em; margin-left: .1em }
-  .profile p { font-size: 15px; line-height: 1.68 }
-  .profile p + p { margin-top: 6px }
-  .contacts { margin-top: 16px; gap: 1px 20px; font-size: 13.5px }
+  #about-me { padding-block: 29px 23px }
+  h1 { font-size: clamp(30px, 8.6vw, 38px); margin-bottom: 13px }
+  h1 span { font-size: .5em; margin-left: .1em }
+  .contacts { margin-top: 13px; gap: 1px 19px; font-size: 14px }
   .contacts .address { flex-basis: 100% }
   #copy { padding: 8px }
   .contacts a { min-height: 36px }
   #news, #education { display: block }
-  h2 { font-size: 29px }
-  html[lang=zh] h2 { font-size: 23px }
-  #news ul, #education ul { margin-top: 13px; font-size: 14px }
+  #news ul, #education ul { margin-top: 12px }
   #news li { grid-template-columns: 69px 1fr }
-  #news time { font-size: 12px }
-  #publications { padding-top: 26px; margin-bottom: 0 }
-  #pub-heading { padding-bottom: 16px }
-  #papers > li { padding-block: 21px 24px }
-  h3 { font-size: 17px; line-height: 1.45 }
-  .venue { margin-left: 3px; font-size: 13.5px }
-  .summary { margin-top: 8px }
-  .byline { font-size: 13px; margin-top: 9px }
+  #news time { font-size: 13px }
+  #publications { padding-top: 22px; margin-bottom: 0 }
+  #pub-heading { padding-bottom: 13px }
+  #papers > li { padding-block: 18px 20px }
+  .venue { margin-left: 3px; font-size: 14px }
   .paper-link { position: relative; margin-left: 5px }
   .paper-link::after { content: ""; position: absolute; inset: -5px 0 -7px -6px }
   #education li > span { grid-template-columns: 121px 1fr }
@@ -270,7 +251,7 @@ footer a { gap: 5px }
   #education ul { gap: 14px }
 }
 @media (max-width: 370px) {
-  .contacts { column-gap: 12px; font-size: 12px }
+  .contacts { column-gap: 12px; font-size: 13px }
   .contacts a { gap: 5px }
   .contacts a .icon { width: 14px; height: 14px }
   .tools { gap: 2px }
