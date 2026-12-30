@@ -62,6 +62,12 @@ function updateLabels() {
   label($('#theme'), 'Dark mode', '夜间模式');
   $('#theme').setAttribute('aria-pressed', String(dark));
   label($('#language'), '切换到中文', 'Switch to English');
+  label($('.home'), 'Homepage', '主页');
+  $('#nav').setAttribute('aria-label', zh() ? '主导航' : 'Main');
+  for (const link of document.querySelectorAll('.paper-link')) {
+    const venue = link.parentElement.querySelector('.venue span').textContent;
+    link.setAttribute('aria-label', (zh() ? '论文' : 'Paper') + ' · ' + venue);
+  }
   label($('#menu'), 'Navigation menu', '导航菜单');
   label($('#copy'), 'Copy email address', '复制邮箱');
   document.title = zh() ? '王一晴 · Yiqing Wang | 北京航空航天大学' : 'Yiqing Wang · 王一晴 | Beihang University';
@@ -98,6 +104,26 @@ document.addEventListener('keydown', event => {
 document.addEventListener('focusin', event => {
   if (!event.target.closest('.bar')) showMenu(false);
 });
+
+// Highlight the current section, including Education at the end of a short page.
+const sections = [...nav.querySelectorAll('a')].map(link => ({ link, section: $(link.hash) }));
+let currentLink;
+function updateSection() {
+  const threshold = nav.parentElement.offsetHeight + 32;
+  const atEnd = scrollY > 0 && scrollY + innerHeight >= root.scrollHeight - 2;
+  let active = sections[0].link;
+  for (const { link, section } of sections) {
+    if (atEnd || section.getBoundingClientRect().top <= threshold) active = link;
+  }
+  if (currentLink === active) return;
+  currentLink?.removeAttribute('aria-current');
+  active.setAttribute('aria-current', 'location');
+  currentLink = active;
+}
+window.addEventListener('scroll', updateSection, { passive: true });
+window.addEventListener('resize', updateSection);
+if ('ResizeObserver' in window) new ResizeObserver(updateSection).observe(document.body);
+updateSection();
 
 let noticeTimer;
 $('#copy').onclick = async () => {

@@ -6,19 +6,29 @@
   <meta name="description" content="Yiqing Wang, Ph.D. student at Beihang University. Systems optimization for large language models and temporal graph networks.">
   <title>Yiqing Wang · 王一晴 | Beihang University</title>
   <link rel="canonical" href="https://carol-wang1217.github.io/">
-  <link rel="icon" href="assets/monogram.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <noscript><style>.tools, button, .filters { display: none !important }</style></noscript>
+  <link rel="icon" href="assets/monogram.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=3">
+  <noscript>
+    <style>
+      button, .filters { display: none !important }
+      @media (max-width: 700px) {
+        .tools, .home { display: none }
+        #nav { display: flex; position: static; width: 100%; padding: 0; gap: 6px; justify-content: space-between; border: none }
+        #nav a { font-size: 12px }
+      }
+    </style>
+  </noscript>
   <script>
     try {
       if (localStorage.getItem('yw-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
       if (localStorage.getItem('yw-lang') === 'zh') document.documentElement.lang = 'zh';
     } catch {}
   </script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="i-email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -36,7 +46,12 @@
   <a class="skip" href="#about-me"><span lang="en">Skip to content</span><span lang="zh">跳到正文</span></a>
   <header class="masthead">
     <div class="container bar">
-      <a href="#top" class="home"><span lang="en">Homepage</span><span lang="zh">主页</span></a>
+      <a href="#top" class="home" aria-label="Homepage"><svg viewBox="0 0 45 33" class="mark" aria-hidden="true" fill="none">
+          <path d="M3 5 14 27 24 6" stroke="currentColor" stroke-width="3.25" stroke-linejoin="round"/>
+          <path d="M16 5 27 27 39 4" stroke="currentColor" stroke-width="3.25" stroke-linejoin="round"/>
+          <g fill="currentColor"><circle cx="3" cy="5" r="2.95"/><circle cx="16" cy="5" r="2.95"/><circle cx="24" cy="6" r="2.95"/><circle cx="14" cy="27" r="3.3"/><circle cx="27" cy="27" r="3.3"/></g>
+          <circle cx="39" cy="4" r="3.8" fill="var(--dot)"/>
+        </svg></a>
       <nav id="nav" aria-label="Main">
         <a href="#about-me"><span lang="en">About Me</span><span lang="zh">关于我</span></a>
         <a href="#news"><span lang="en">News</span><span lang="zh">近况</span></a>
@@ -44,6 +59,7 @@
         <a href="#education"><span lang="en">Education</span><span lang="zh">教育经历</span></a>
       </nav>
       <div class="tools">
+        <span class="place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span lang="en">Beijing, China</span><span lang="zh">中国，北京</span></span>
         <button id="language" type="button"><span lang="en">中文</span><span lang="zh">EN</span></button>
         <button id="theme" type="button" aria-label="Dark mode"><svg class="icon"><use href="#i-moon"/></svg></button>
         <button id="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
@@ -51,23 +67,10 @@
     </div>
   </header>
 
-  <div class="container layout">
-    <aside class="profile" aria-labelledby="name">
-      <h1 id="name">Yiqing Wang <span lang="zh-CN">王一晴</span></h1>
-      <p class="school"><span lang="en">Beihang University</span><span lang="zh">北京航空航天大学</span><span class="mobile-city"> · <span lang="en">Beijing, China</span><span lang="zh">中国，北京</span></span></p>
-      <ul class="contacts">
-        <li><svg class="icon"><use href="#i-pin"/></svg><span lang="en">Beijing, China</span><span lang="zh">中国，北京</span></li>
-        <li class="address">
-          <a href="mailto:yiqingwang@buaa.edu.cn"><svg class="icon"><use href="#i-email"/></svg><span id="address">yiqingwang@buaa.edu.cn</span></a>
-          <button id="copy" type="button" aria-label="Copy email"><svg class="icon"><use href="#i-copy"/></svg></button>
-        </li>
-        <li><a href="https://github.com/Carol-Wang1217"><svg class="icon"><use href="#i-github"/></svg>GitHub</a></li>
-        <li><a href="https://www.semanticscholar.org/author/2294930412"><svg class="icon"><use href="#i-book"/></svg>Semantic Scholar</a></li>
-        <li><a href="https://orcid.org/0009-0007-8809-824X"><svg class="icon"><use href="#i-orcid"/></svg>ORCID</a></li>
-      </ul>
-    </aside>
-    <main>
-      <section id="about-me">
+  <main class="container">
+    <section id="about-me" aria-labelledby="name">
+      <div class="profile">
+        <h1 id="name">Yiqing Wang <span lang="zh-CN">王一晴</span></h1>
         <div lang="en">
           <p>I am a Ph.D. student at <a href="https://ev.buaa.edu.cn/">Beihang University</a>, advised by <a href="https://thomas-yang.github.io/">Prof. Hailong Yang</a>.</p>
           <p>I work on efficient training and inference for <strong>temporal graph networks</strong> and <strong>large language models</strong>.</p>
@@ -76,74 +79,114 @@
           <p>我在<a href="https://www.buaa.edu.cn/">北京航空航天大学</a>攻读博士学位，导师是<a href="https://thomas-yang.github.io/">杨海龙教授</a>。</p>
           <p>我研究<strong>时序图网络</strong>和<strong>大语言模型</strong>的训练与推理优化。</p>
         </div>
-      </section>
-
-      <section id="news" aria-labelledby="news-heading">
-        <h2 id="news-heading"><span aria-hidden="true">🔥</span><span lang="en">News</span><span lang="zh">近况</span></h2>
-        <ul>
-          <li><time datetime="2026-12">2026.12</time><span lang="en"><strong>STRIDE</strong> was accepted at <strong>ASPLOS 2027</strong>.</span><span lang="zh"><strong>STRIDE</strong> 被 <strong>ASPLOS 2027</strong> 录用。</span></li>
-          <li><time datetime="2026-10">2026.10</time><span lang="en"><strong>TIDE</strong> was accepted at <strong>PPoPP 2027</strong>.</span><span lang="zh"><strong>TIDE</strong> 被 <strong>PPoPP 2027</strong> 录用。</span></li>
+        <ul class="contacts">
+          <li class="address">
+            <a href="mailto:yiqingwang@buaa.edu.cn"><svg class="icon"><use href="#i-email"/></svg><span id="address">yiqingwang@buaa.edu.cn</span></a>
+            <button id="copy" type="button" aria-label="Copy email"><svg class="icon"><use href="#i-copy"/></svg></button>
+          </li>
+          <li><a href="https://github.com/Carol-Wang1217"><svg class="icon"><use href="#i-github"/></svg>GitHub</a></li>
+          <li><a href="https://www.semanticscholar.org/author/2294930412"><svg class="icon"><use href="#i-book"/></svg>Semantic Scholar</a></li>
+          <li><a href="https://orcid.org/0009-0007-8809-824X"><svg class="icon"><use href="#i-orcid"/></svg>ORCID</a></li>
         </ul>
-      </section>
+      </div>
+      <div class="art" aria-hidden="true"></div>
+    </section>
 
-      <section id="publications" aria-labelledby="pub-heading">
-        <h2 id="pub-heading"><span aria-hidden="true">📝</span><span lang="en">Publications</span><span lang="zh">学术论文</span></h2>
-        <div class="filters" role="group" aria-labelledby="pub-heading" hidden>
-          <button type="button" data-filter="first" aria-controls="papers" aria-pressed="false">
-            <span lang="en">First-Author Publications</span><span lang="zh">第一作者论文</span>
-            <span class="count"></span>
-          </button>
-          <button type="button" data-filter="all" aria-controls="papers" aria-pressed="true">
-            <span lang="en">All Publications</span><span lang="zh">全部论文</span>
-            <span class="count"></span>
-          </button>
-        </div>
-        <ul id="papers">
-          <li id="stride" class="first-author">
+    <section id="news" aria-labelledby="news-heading">
+      <h2 id="news-heading"><span lang="en">News</span><span lang="zh">近况</span></h2>
+      <ul>
+        <li><time datetime="2026-12">2026.12</time><span lang="en"><strong>STRIDE</strong> was accepted at <strong>ASPLOS 2027</strong>.</span><span lang="zh"><strong>STRIDE</strong> 被 <strong>ASPLOS 2027</strong> 录用。</span></li>
+        <li><time datetime="2026-10">2026.10</time><span lang="en"><strong>TIDE</strong> was accepted at <strong>PPoPP 2027</strong>.</span><span lang="zh"><strong>TIDE</strong> 被 <strong>PPoPP 2027</strong> 录用。</span></li>
+      </ul>
+    </section>
+
+    <section id="publications" aria-labelledby="pub-heading">
+      <h2 id="pub-heading"><span lang="en">Publications</span><span lang="zh">学术论文</span></h2>
+      <div class="filters" role="group" aria-labelledby="pub-heading" hidden>
+        <button type="button" data-filter="first" aria-controls="papers" aria-pressed="false">
+          <span lang="en">First-Author Publications</span><span lang="zh">第一作者论文</span>
+          <span class="count"></span>
+        </button>
+        <button type="button" data-filter="all" aria-controls="papers" aria-pressed="true">
+          <span lang="en">All Publications</span><span lang="zh">全部论文</span>
+          <span class="count"></span>
+        </button>
+      </div>
+      <ul id="papers" role="list">
+        <li id="stride" class="first-author">
+          <div class="meta">
+            <p class="venue"><span>ASPLOS 2027</span> <span class="tier">CCF A</span></p>
+          </div>
+          <div class="entry">
             <h3>STRIDE: Decoupling Training Dependencies from GPU Execution in Temporal Graph Networks</h3>
-            <p class="summary"><span class="venue">ASPLOS 2027 (CCF A)</span><span lang="en">. STRIDE combines GPU work across batches by sharing model weights while still updating node states after each batch.</span><span lang="zh">。STRIDE 让多个批次共享模型参数，使 GPU 能合并跨批次计算，同时逐批更新节点状态。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong> et al.</p>
-          </li>
-          <li id="tide" class="first-author">
+            <p class="summary"><span lang="en">STRIDE combines GPU work across batches by sharing model weights while still updating node states after each batch.</span><span lang="zh">STRIDE 让多个批次共享模型参数，使 GPU 能合并跨批次计算，同时逐批更新节点状态。</span></p>
+            <p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Kejie Ma</span>, <span>Chenhao Xie</span>, <span>Qingxiao Sun</span>, <span>Depei Qian</span></p>
+          </div>
+        </li>
+        <li id="tide" class="first-author">
+          <div class="meta">
+            <p class="venue"><span>PPoPP 2027</span> <span class="tier">CCF A</span></p>
+          </div>
+          <div class="entry">
             <h3>Exploiting Temporal Heterogeneity in Distributed Temporal Graph Network Training</h3>
-            <p class="summary"><span class="venue">PPoPP 2027 (CCF A)</span><span lang="en">. TIDE tracks how dependencies change across events and epochs, relaxing weak ones so more batches run in parallel across GPUs.</span><span lang="zh">。TIDE 跟踪批次间依赖随事件流和训练轮次的变化，放宽较弱的依赖约束，让多张 GPU 并行处理更多批次。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, Hailong Yang, Enze Yu, Kejie Ma, Qingxiao Sun, Dan Huang, Xin You, Chenhao Xie, Depei Qian</p>
-          </li>
-          <li id="spg">
+            <p class="summary"><span lang="en">TIDE tracks how dependencies change across events and epochs, relaxing weak ones so more batches run in parallel across GPUs.</span><span lang="zh">TIDE 跟踪批次间依赖随事件流和训练轮次的变化，放宽较弱的依赖约束，让多张 GPU 并行处理更多批次。</span></p>
+            <p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Kejie Ma</span>, <span>Qingxiao Sun</span>, <span>Dan Huang</span>, <span>Xin You</span>, <span>Chenhao Xie</span>, <span>Depei Qian</span></p>
+          </div>
+        </li>
+        <li id="spg">
+          <div class="meta">
+            <p class="venue"><span>SC 2026</span> <span class="tier">CCF A</span></p>
+            <a class="paper-link" aria-label="Paper · SC 2026" href="https://www.computer.org/csdl/proceedings-article/sc/2026/478900c247/2lkuB2Lopa0"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="entry">
             <h3>Towards High-Performance Sparse Graph Attention on Dense Tensor Core Units</h3>
-            <p class="summary"><span class="venue">SC 2026 (CCF A)</span><span lang="en">. SpG-Attention packs sparse graph connections into compact tiles that GPU Tensor Cores can process as dense matrices.</span><span lang="zh">。SpG-Attention 将稀疏的图连接重排为紧凑的矩阵块，利用 Tensor Core 加速图注意力计算。</span></p>
-            <p class="authors">Kejie Ma, Hailong Yang, Qingxiao Sun, <strong>Yiqing Wang</strong>, Kaige Zhang, Kelun Lei, Baojian Zhou, Jose Flich, Depei Qian</p>
-            <a class="paper-link" href="https://www.computer.org/csdl/proceedings-article/sc/2026/478900c247/2lkuB2Lopa0">[<span lang="en">paper</span><span lang="zh">论文</span>]</a>
-          </li>
-          <li id="ica3pp-2026" class="first-author">
+            <p class="summary"><span lang="en">SpG-Attention packs sparse graph connections into compact tiles that GPU Tensor Cores can process as dense matrices.</span><span lang="zh">SpG-Attention 将稀疏的图连接重排为紧凑的矩阵块，利用 Tensor Core 加速图注意力计算。</span></p>
+            <p class="authors"><span>Kejie Ma</span>, <span>Hailong Yang</span>, <span>Qingxiao Sun</span>, <strong>Yiqing Wang</strong>, <span>Kaige Zhang</span>, <span>Kelun Lei</span>, <span>Baojian Zhou</span>, <span>Jose Flich</span>, <span>Depei Qian</span></p>
+          </div>
+        </li>
+        <li id="ica3pp-2026" class="first-author">
+          <div class="meta">
+            <p class="venue"><span>ICA3PP 2026</span> <span class="tier">CCF C</span></p>
+          </div>
+          <div class="entry">
             <h3>Adaptive Priority-based Task Scheduling for Heterogeneous Hardware</h3>
-            <p class="summary"><span class="venue">ICA3PP 2026 (CCF C)</span><span lang="en">. As the ready queue grows, INSPIRIT shifts priority from tasks that unblock others quickly to those that enable more parallel work.</span><span lang="zh">。INSPIRIT 根据就绪队列长度调整优先级，队列短时尽快释放新任务，队列长时优先提高后续并行度。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, Qingxiao Sun, Xin You, Zhibo Xuan, Chenhao Xie, Julio Sahuquillo Borrás, Hailong Yang</p>
-          </li>
-          <li id="pulse" class="first-author">
+            <p class="summary"><span lang="en">As the ready queue grows, INSPIRIT shifts priority from tasks that unblock others quickly to those that enable more parallel work.</span><span lang="zh">INSPIRIT 根据就绪队列长度调整优先级，队列短时尽快释放新任务，队列长时优先提高后续并行度。</span></p>
+            <p class="authors"><strong>Yiqing Wang</strong>, <span>Qingxiao Sun</span>, <span>Xin You</span>, <span>Zhibo Xuan</span>, <span>Chenhao Xie</span>, <span>Julio Sahuquillo Borrás</span>, <span>Hailong Yang</span></p>
+          </div>
+        </li>
+        <li id="pulse" class="first-author">
+          <div class="meta">
+            <p class="venue"><span>ASPLOS 2026</span> <span class="tier">CCF A</span></p>
+            <a class="paper-link" aria-label="Paper · ASPLOS 2026" href="https://doi.org/10.1145/3779212.3790157"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="entry">
             <h3>Efficient Temporal Graph Network Training via Unified Redundancy Elimination</h3>
-            <p class="summary"><span class="venue">ASPLOS 2026 (CCF A)</span><span lang="en">. PULSE reuses node, edge, and time data shared by distinct events to reduce redundant computation, storage, and transfers.</span><span lang="zh">。PULSE 在不同图事件间复用相同的节点、边和时间信息，减少重复计算、存储和 CPU–GPU 数据传输。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, Hailong Yang, Kejie Ma, Enze Yu, Pengbo Wang, Xin You, Qingxiao Sun, Chenhao Xie, Zhongzhi Luan, Yi Liu, Depei Qian</p>
-            <a class="paper-link" href="https://doi.org/10.1145/3779212.3790157">[<span lang="en">paper</span><span lang="zh">论文</span>]</a>
-          </li>
-          <li id="aperture" class="first-author">
+            <p class="summary"><span lang="en">PULSE reuses node, edge, and time data shared by distinct events to reduce redundant computation, storage, and transfers.</span><span lang="zh">PULSE 在不同图事件间复用相同的节点、边和时间信息，减少重复计算、存储和 CPU–GPU 数据传输。</span></p>
+            <p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Kejie Ma</span>, <span>Enze Yu</span>, <span>Pengbo Wang</span>, <span>Xin You</span>, <span>Qingxiao Sun</span>, <span>Chenhao Xie</span>, <span>Zhongzhi Luan</span>, <span>Yi Liu</span>, <span>Depei Qian</span></p>
+          </div>
+        </li>
+        <li id="aperture" class="first-author">
+          <div class="meta">
+            <p class="venue"><span>PPoPP 2026</span> <span class="tier">CCF A</span></p>
+            <a class="paper-link" aria-label="Paper · PPoPP 2026" href="https://doi.org/10.1145/3774934.3786450"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="entry">
             <h3>APERTURE: Algorithm-System Co-optimization for Temporal Graph Network Inference</h3>
-            <p class="summary"><span class="venue">PPoPP 2026 (CCF A)</span><span lang="en">. APERTURE updates node memory in time order and runs neighborhood aggregation for different time steps in parallel.</span><span lang="zh">。APERTURE 按时间顺序更新节点记忆，同时让多个时间步的邻居聚合并行执行。</span></p>
-            <p class="authors"><strong>Yiqing Wang</strong>, Hailong Yang, Enze Yu, Qingxiao Sun, Kejie Ma, Kaige Zhang, Chenhao Xie, Depei Qian</p>
-            <a class="paper-link" href="https://doi.org/10.1145/3774934.3786450">[<span lang="en">paper</span><span lang="zh">论文</span>]</a>
-          </li>
-        </ul>
-      </section>
+            <p class="summary"><span lang="en">APERTURE updates node memory in time order and runs neighborhood aggregation for different time steps in parallel.</span><span lang="zh">APERTURE 按时间顺序更新节点记忆，同时让多个时间步的邻居聚合并行执行。</span></p>
+            <p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Qingxiao Sun</span>, <span>Kejie Ma</span>, <span>Kaige Zhang</span>, <span>Chenhao Xie</span>, <span>Depei Qian</span></p>
+          </div>
+        </li>
+      </ul>
+    </section>
 
-      <section id="education">
-        <h2><span aria-hidden="true">📖</span><span lang="en">Education</span><span lang="zh">教育经历</span></h2>
-        <ul>
-          <li><span lang="en"><strong>2023 – Present</strong>, Ph.D. student, Beihang University.</span><span lang="zh"><strong>2023 年至今</strong>，北京航空航天大学，博士研究生。</span></li>
-          <li><span lang="en"><strong>2019 – 2023</strong>, B.S., Beihang University.</span><span lang="zh"><strong>2019 – 2023 年</strong>，北京航空航天大学，学士学位。</span></li>
-        </ul>
-      </section>
-    </main>
-  </div>
+    <section id="education" aria-labelledby="edu-heading">
+      <h2 id="edu-heading"><span lang="en">Education</span><span lang="zh">教育经历</span></h2>
+      <ul>
+        <li><span lang="en"><strong>2023 – Present</strong> Ph.D. student, Beihang University.</span><span lang="zh"><strong>2023 年至今</strong> 北京航空航天大学，博士研究生。</span></li>
+        <li><span lang="en"><strong>2019 – 2023</strong> B.S., Beihang University.</span><span lang="zh"><strong>2019 – 2023 年</strong> 北京航空航天大学，学士学位。</span></li>
+      </ul>
+    </section>
+  </main>
   <footer class="container">
     <span>© 2026 Yiqing Wang</span>
     <a href="#top"><span lang="en">Back to top</span><span lang="zh">返回顶部</span><svg class="icon"><use href="#i-up"/></svg></a>

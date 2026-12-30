@@ -1,37 +1,38 @@
 @font-face {
   font-family: Inter;
-  src: url('assets/fonts/inter.woff') format('woff');
+  src: url("assets/fonts/inter.woff") format("woff");
   font-weight: 100 900;
   font-display: swap;
 }
 
 :root {
-  --paper: #fff;
-  --text: #434345;
-  --strong: #303033;
-  --subtle: #68686b;
-  --summary: #556177;
-  --line: #e7e6e5;
-  --link: #873a49;
-  --tab: #f6f5f4;
-  --tab-line: #dedcda;
-  --counter: #ecebea;
-  --header: 56px;
+  --paper: #fdfcf9;
+  --ink: #141e36;
+  --body: #344054;
+  --quiet: #586479;
+  --hairline: #dce0e5;
+  --rule: #b2bdce;
+  --accent: #254eaf;
+  --dot: #679ae0;
+  --tint: #e9eefb;
+  --display: Georgia, "Times New Roman", "Songti SC", "Noto Serif CJK SC", serif;
+  --header: 66px;
+  --rail: clamp(152px, 16.5vw, 198px);
+  --pad: clamp(22px, 5vw, 76px);
   color-scheme: light;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header) + 20px);
+  scroll-padding-top: calc(var(--header) + 18px);
 }
-:root[data-theme="dark"] {
-  --paper: #1c1c1d;
-  --text: #dedddd;
-  --strong: #f8f7f7;
-  --subtle: #bab9b9;
-  --summary: #b9c7db;
-  --line: #3c3b3b;
-  --link: #edabb6;
-  --tab: #302f2f;
-  --tab-line: #4e4c4c;
-  --counter: #424040;
+:root[data-theme=dark] {
+  --paper: #111721;
+  --ink: #f5f5f4;
+  --body: #d2d9e3;
+  --quiet: #adb9cb;
+  --hairline: #2d384a;
+  --rule: #455473;
+  --accent: #9dbbff;
+  --dot: #6188d6;
+  --tint: #243452;
   color-scheme: dark;
 }
 
@@ -39,219 +40,248 @@
 [hidden], html[lang=en] [lang=zh], html[lang=zh] [lang=en], .symbols { display: none !important }
 body {
   margin: 0;
+  color: var(--body);
   background: var(--paper);
-  color: var(--text);
-  font: 440 15px/1.6 Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 410 16px/1.6 Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: -.012em;
   -webkit-font-smoothing: antialiased;
-  letter-spacing: -.009em;
 }
 h1, h2, h3, p, ul { margin: 0 }
-h1, h2, h3, strong { color: var(--strong); font-weight: 680 }
-ul { padding-left: 28px }
-li { padding-left: 2px }
-li::marker { color: var(--subtle); font-size: .94em }
+ul { list-style: none; padding: 0 }
+h1, h2, h3, strong { color: var(--ink) }
+strong { font-weight: 610 }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.1 }
+a, button { color: inherit; transition: color .16s ease, text-decoration-color .16s ease }
+a { text-decoration: none; text-underline-offset: .23em }
 button {
-  appearance: none;
-  background: none;
-  border: 0;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  font: inherit;
+  letter-spacing: inherit;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
 }
-a { color: inherit; text-decoration: none }
-a:hover, button:hover { color: var(--link) }
-main a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
-main a:hover { color: var(--strong) }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 4px }
+a:hover, button:hover { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+::selection { background: var(--tint); color: var(--ink) }
+.container { width: min(1060px, 100% - 2 * var(--pad)); margin-inline: auto }
 .icon {
+  display: block;
   width: 1.12em;
   height: 1.12em;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
+  stroke-width: 1.7;
   stroke-linejoin: round;
+  stroke-linecap: round;
   flex-shrink: 0;
 }
-.container { width: min(1240px, 89%); margin: 0 auto }
-.skip { position: fixed; top: -5em; left: 12px; z-index: 5; background: var(--paper); padding: 8px }
-.skip:focus { top: 5px }
+.skip { position: fixed; z-index: 5; top: -6em; left: 12px; background: var(--paper); padding: 8px }
+.skip:focus { top: 6px }
 
-/* Compact masthead */
-.masthead { position: sticky; z-index: 2; top: 0; border-bottom: 1px solid var(--line); background: var(--paper) }
-.bar, nav, .tools { display: flex; align-items: center }
-.bar { height: var(--header); gap: 30px; position: relative; font-size: 14.5px }
-.home { font-weight: 710; color: var(--strong) }
-nav { gap: 24px; font-weight: 510 }
-nav a, .home { display: flex; align-items: center; height: var(--header) }
-nav a:hover { text-decoration: underline; text-underline-offset: 5px }
-.tools { margin-left: auto; gap: 12px; color: var(--subtle) }
-.tools button { min-width: 28px; min-height: 36px; font-size: 13px }
-.tools .icon { width: 17px; height: 17px }
+/* Masthead */
+.masthead {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+}
+.bar, .home, nav, .tools, .place, .contacts, .contacts a, .address, footer, footer a { display: flex; align-items: center }
+.bar { position: relative; height: var(--header); gap: 42px }
+.home { color: var(--accent) }
+.mark { width: 37px; height: 30px }
+nav { gap: 30px; font: 500 14px/1.3 Inter, "PingFang SC", sans-serif; color: var(--body) }
+nav a { display: flex; align-items: center; height: var(--header); position: relative }
+nav a:hover, nav a[aria-current] { color: var(--accent) }
+nav a[aria-current]::after { content:""; height: 2px; background: currentColor; position: absolute; bottom: -1px; width: 100% }
+.tools { margin-left: auto; gap: 12px; color: var(--body) }
+.tools button { min-width: 32px; min-height: 38px; font-size: 13px; font-weight: 540 }
+.tools button .icon { width: 18px; height: 18px }
+.place { font-size: 13px; gap: 6px; color: var(--quiet); margin-right: 4px }
+.place::after { content:""; height: 15px; width: 1px; background: var(--hairline); margin-left: 17px }
 #menu { display: none }
 
-/* Profile and text */
-.layout { display: grid; grid-template-columns: 229px minmax(0, 1fr); gap: clamp(32px, 3.2vw, 52px); padding: 29px 0 52px }
-.profile { align-self: start; position: sticky; top: calc(var(--header) + 29px) }
-h1 { font-size: 25px; line-height: 1.24; letter-spacing: -.035em; font-weight: 710 }
-h1 span { display: inline-block; font-size: 16px; font-weight: 530; letter-spacing: .04em; margin-left: 3px; white-space: nowrap }
-.school { margin-top: 6px }
-.mobile-city { display: none }
-.contacts { list-style: none; padding: 0; margin-top: 18px; font-size: 14px }
-.contacts li, .contacts a { display: flex; align-items: center; gap: 9px }
-.contacts li { padding: 0; min-height: 31px }
-.contacts .icon { width: 16px; height: 16px }
+/* Title and research statement */
+#about-me { position: relative; padding-block: clamp(41px, 4.2vw, 61px) clamp(34px, 3.5vw, 52px) }
+.profile { width: 67%; position: relative; z-index: 1 }
+h1 { font-size: clamp(50px, 5.4vw, 72px); letter-spacing: -.055em; margin: 0 0 21px }
+h1 span {
+  display: inline-block;
+  color: var(--accent);
+  margin-left: .29em;
+  font: 500 .375em/1.25 "Songti SC", STSong, "Noto Serif CJK SC", serif;
+  letter-spacing: .07em;
+  vertical-align: .17em;
+}
+.profile p { font-size: 16.5px; line-height: 1.72; text-wrap: pretty }
+.profile p + p { margin-top: 3px; text-wrap: balance }
+.profile p a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--rule) }
+.profile p a:hover { text-decoration-color: currentColor }
+.profile strong { font-weight: 590 }
+@media (min-width: 701px) { .profile [lang=en] strong { white-space: nowrap } }
+.art {
+  position: absolute;
+  width: 33%;
+  right: 0;
+  top: 6%;
+  bottom: 6%;
+  background: url("assets/flow.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+[data-theme=dark] .art { filter: brightness(1.68) saturate(.76) }
+.contacts { flex-wrap: wrap; gap: 8px 23px; margin-top: 21px; color: var(--ink); font-size: 14px; font-weight: 485 }
+.contacts a { min-height: 32px; gap: 7px }
+.contacts a .icon { width: 16px; height: 16px; color: var(--accent) }
 .contacts .address { gap: 3px }
-#copy { padding: 6px; color: var(--subtle); opacity: 0 }
+#copy { padding: 5px; color: var(--quiet) }
 #copy .icon { width: 14px; height: 14px }
-.address:hover #copy, #copy:focus-visible { opacity: 1 }
-#copy:hover { color: var(--link) }
+#copy:hover { color: var(--accent) }
 #notice:not(:empty) {
   position: fixed;
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--strong);
+  background: var(--ink);
   color: var(--paper);
+  padding: 7px 14px;
   font-size: 13px;
-  padding: 7px 16px;
-  border-radius: 6px;
-}
-#about-me { font-size: 15.5px; line-height: 1.64 }
-#about-me p + p { margin-top: 7px }
-#about-me strong { font-weight: 580 }
-section + section { margin-top: 28px }
-h2 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  border-bottom: 1px solid var(--line);
-  font-size: 21px;
-  line-height: 1.4;
-  letter-spacing: -.027em;
-  padding-bottom: 9px;
-}
-h2 [aria-hidden] { font-size: .92em }
-html[lang=zh] h2 { font-size: 20px; letter-spacing: 0 }
-
-/* A single bibliography shared by both views */
-.filters { display: flex; align-items: center; gap: 5px; padding: 9px 0; border-bottom: 1px solid var(--line) }
-.filters button {
-  font-size: 13px;
-  line-height: 1.45;
-  gap: 8px;
-  font-weight: 530;
-  padding: 9px 13px;
-  border: 1px solid transparent;
   border-radius: 5px;
 }
-.filters button[aria-pressed=true] {
-  font-weight: 660;
-  color: var(--strong);
-  background: var(--tab);
-  border-color: var(--tab-line);
-}
-.count {
-  min-width: 19px;
-  padding: 1px 5px;
-  border-radius: 10px;
-  background: var(--counter);
-  color: var(--subtle);
-  font-size: 11px;
-  line-height: 1.35;
-  font-weight: 610;
-}
-[aria-pressed=true] .count { background: var(--text); color: var(--paper) }
-#papers {
-  list-style: none;
-  padding: 0;
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
-  gap: 32px clamp(30px, 3.4vw, 54px);
-}
-#papers li { padding: 0; min-width: 0; line-height: 1.5 }
-h3 { font-size: 17px; line-height: 1.4; font-weight: 690; letter-spacing: -.022em; text-wrap: pretty }
-.summary { margin-top: 7px; color: var(--summary); font-size: 14.5px; line-height: 1.55; font-weight: 430; text-wrap: pretty }
-.venue { white-space: nowrap; font-weight: 510 }
-.authors { font-size: 13.5px; color: var(--subtle); margin-top: 9px; line-height: 1.5; text-wrap: pretty }
-.authors strong { white-space: nowrap; font-weight: 640 }
-.paper-link { display: inline-block; margin-top: 7px; font-size: 13.5px; font-weight: 500 }
-#publications + section { margin-top: 36px }
-#news ul, #education ul { margin-top: 12px }
-#news li + li, #education li + li { margin-top: 6px }
-#news time { display: inline-block; width: 5em; color: var(--subtle); font-size: .94em; font-variant-numeric: tabular-nums }
-#news li { display: grid; grid-template-columns: 5em 1fr; align-items: baseline; padding-left: 0 }
-#news ul { padding-left: 0 }
-#news strong { font-weight: 610 }
-#papers li:target h3 { color: var(--link) }
-footer { display: flex; justify-content: space-between; color: var(--subtle); font-size: 12.5px; padding: 17px 0; border-top: 1px solid var(--line) }
-footer a { display: flex; align-items: center; gap: 4px }
 
-@media (hover: none) {
-  #copy { opacity: 1 }
+/* The same left margin aligns the section labels, venues and dates. */
+h2 { font-size: 33px; letter-spacing: -.035em }
+html[lang=zh] h2 { font-size: 27px; font-weight: 600; letter-spacing: .015em }
+#news, #education, #papers > li { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr) }
+#news, #education { padding-block: 27px 29px; border-top: 1px solid var(--rule) }
+#news h2, #education h2 { align-self: start }
+#news ul, #education ul { display: grid; gap: 6px; font-size: 15px; padding-top: 4px }
+#news li { display: grid; grid-template-columns: 92px 1fr; align-items: baseline }
+#news time { font: 13px/1.6 ui-monospace, "SFMono-Regular", Menlo, monospace; color: var(--quiet); letter-spacing: .015em }
+#news strong { font-weight: 595 }
+#education { padding-block: 35px 44px }
+#education li > span { display: grid; grid-template-columns: 140px 1fr; align-items: baseline }
+#education strong { font-variant-numeric: tabular-nums }
+
+/* One row per paper, with a single source for local and public views. */
+#publications { border-top: 1px solid var(--rule); padding-top: 32px; margin-bottom: 12px }
+#pub-heading { padding-bottom: 21px }
+#papers > li { padding-block: 26px 28px; border-top: 1px solid var(--hairline) }
+.meta { padding: 2px 16px 0 0; font-variant-numeric: tabular-nums }
+.venue { color: var(--accent); font-size: 15px; font-weight: 650; line-height: 1.6; white-space: nowrap }
+.tier { display: block; font: 12px/1.7 ui-monospace, "SFMono-Regular", Menlo, monospace; letter-spacing: .04em; color: var(--quiet); margin-top: 2px }
+.paper-link { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 13px; font-weight: 550; margin-top: 11px; padding: 2px 0 }
+.paper-link .icon { height: 13px; width: 13px; stroke-width: 2 }
+.paper-link:hover { text-decoration: underline }
+h3 { font-weight: 635; font-size: 19px; line-height: 1.38; letter-spacing: -.022em; text-wrap: pretty }
+#papers li:target h3 { color: var(--accent) }
+.summary { margin-top: 7px; color: var(--body); font-size: 15px; line-height: 1.58; text-wrap: pretty }
+.authors { color: var(--quiet); font-size: 13.5px; line-height: 1.68; margin-top: 10px; text-wrap: pretty }
+.authors > * { white-space: nowrap }
+.authors strong { font-weight: 625 }
+.filters { display: flex; gap: 18px; margin: -3px 0 12px; font-size: 13px }
+.filters button { gap: 6px; font-weight: 530; min-height: 34px; border-bottom: 2px solid transparent }
+.filters button[aria-pressed=true] { border-color: currentColor; color: var(--accent) }
+.count { color: var(--quiet); font-variant-numeric: tabular-nums; font-size: 12px }
+footer { justify-content: space-between; border-top: 1px solid var(--rule); padding: 20px 0 28px; color: var(--quiet); font-size: 13px }
+footer a { gap: 5px }
+
+@media (max-width: 1070px) {
+  .profile { width: 68% }
+  .profile p { font-size: 16px }
+  .contacts { font-size: 13.5px; column-gap: 16px }
+  .art { width: 31% }
+  h3 { font-size: 18px }
 }
-@media (max-width: 1160px) {
-  .container { width: 92% }
-  .layout { gap: 24px }
+@media (max-width: 950px) {
+  .profile { width: 100% }
+  .profile p { max-width: 72% }
+  .art { width: 27%; top: 1%; bottom: 22% }
+  .bar { gap: 28px }
+  nav { gap: 22px }
+  #news, #education { padding-block: 24px }
 }
-@media (max-width: 860px) {
-  .container { width: min(90%, 730px) }
-  .layout { display: block; padding: 24px 0 40px }
-  .profile { position: static; padding-bottom: 18px; margin-bottom: 19px; border-bottom: 1px solid var(--line) }
-  .mobile-city { display: inline }
-  .contacts li:first-child { display: none }
-  .contacts { display: flex; gap: 3px 22px; flex-wrap: wrap; margin-top: 12px }
-  .contacts li { min-height: 26px }
-  .contacts li, .contacts a { gap: 6px }
-  .bar { gap: 23px }
-  nav { gap: 18px }
-  section + section { margin-top: 23px }
+@media (max-width: 800px) {
+  .bar { gap: 19px }
+  nav { gap: 16px; font-size: 13px }
+  .tools { gap: 7px }
+  .place { font-size: 12px }
+  .place::after { margin-left: 9px }
+  .profile p { max-width: 100% }
+  .art { display: none }
+  h2 { font-size: 29px }
+  h3 { font-size: 17.5px }
+  .summary { font-size: 14.5px }
 }
 @media (max-width: 700px) {
-  :root { --header: 51px }
-  .tools { gap: 9px }
-  .tools #menu { display: flex; margin-right: -4px }
-  #menu .icon { width: 21px; height: 21px }
-  nav { display: none; position: absolute; top: 100%; left: -5.55%; right: -5.55%; padding: 4px 5% 10px; background: var(--paper); border-bottom: 1px solid var(--line) }
+  :root { --header: 58px; --pad: clamp(18px, 5.5vw, 30px) }
+  .bar { gap: 14px }
+  .home { min-height: 40px }
+  .mark { width: 31px }
+  .place { font-size: 12px }
+  .tools { gap: 7px }
+  .tools button { min-width: 31px }
+  #menu { display: inline-flex; margin-right: -6px }
+  #menu .icon { width: 22px; height: 22px }
+  nav { display: none; position: absolute; inset: 100% calc(-1 * var(--pad)) auto; background: var(--paper); padding: 6px var(--pad) 12px; border-bottom: 1px solid var(--rule) }
   nav.open { display: block }
-  nav a { height: 42px }
-  h1 { font-size: 23px }
-  .school { margin-top: 3px }
-  .contacts { gap: 6px 18px; font-size: 13.5px }
-  .address { order: -1; flex-basis: 100% }
-  #copy { opacity: 1 }
-  #about-me, #education, #news { font-size: 14.5px }
-  #news li { grid-template-columns: 4.5em 1fr }
-  h2 { font-size: 20px }
-  ul { padding-left: 18px }
-  .filters { gap: 2px }
-  .filters button { padding: 8px 9px; font-size: 12px; gap: 5px }
-  .count { font-size: 10px; min-width: 17px; padding-inline: 4px }
-  #papers { margin-top: 18px; gap: 25px }
-  h3 { font-size: 16px }
-  .summary { font-size: 14px; margin-top: 6px }
-  .authors { margin-top: 7px }
-  #publications + section { margin-top: 28px }
+  nav a { height: 44px; font-size: 15px }
+  nav a[aria-current]::after { display: none }
+  #about-me { padding-block: 35px 28px }
+  h1 { font-size: clamp(39px, 10.7vw, 54px); margin-bottom: 17px }
+  h1 span { font-size: .4em; margin-left: .1em }
+  .profile p { font-size: 15px; line-height: 1.68 }
+  .profile p + p { margin-top: 6px }
+  .contacts { margin-top: 16px; gap: 1px 20px; font-size: 13.5px }
+  .contacts .address { flex-basis: 100% }
+  #copy { padding: 8px }
+  .contacts a { min-height: 36px }
+  #news, #education, #papers > li { display: block }
+  h2 { font-size: 29px }
+  html[lang=zh] h2 { font-size: 23px }
+  #news ul, #education ul { margin-top: 13px; font-size: 14px }
+  #news li { grid-template-columns: 69px 1fr }
+  #news time { font-size: 12px }
+  #publications { padding-top: 26px; margin-bottom: 0 }
+  #pub-heading { padding-bottom: 16px }
+  #papers > li { padding-block: 21px 24px }
+  .meta { display: flex; padding: 0; align-items: center; justify-content: space-between; min-height: 28px; margin-bottom: 7px }
+  .venue { font-size: 14px; display: flex; align-items: center; gap: 10px }
+  .tier { margin: 0; border-left: 1px solid var(--rule); padding-left: 10px; line-height: 1; font-size: 11.5px }
+  .paper-link { margin: 0; min-height: 28px; position: relative }
+  .paper-link::after { content: ""; position: absolute; inset: -6px 0 -6px -8px }
+  h3 { font-size: 17px; line-height: 1.42 }
+  .summary { margin-top: 8px }
+  .authors { font-size: 13px; margin-top: 9px }
+  #education li > span { grid-template-columns: 121px 1fr }
+  .filters { gap: 12px; font-size: 12px; flex-wrap: wrap }
+  footer { font-size: 12.5px }
 }
-@media (max-width: 366px) {
-  .filters button { font-size: 11.5px; padding-inline: 5px }
-  .contacts { gap: 5px 10px; font-size: 12.5px }
-  .contacts a { gap: 4px }
-  .contacts .icon { width: 14px; height: 14px }
+@media (max-width: 395px) {
+  #education li > span { grid-template-columns: 1fr }
+  #education ul { gap: 14px }
+}
+@media (max-width: 370px) {
+  .contacts { column-gap: 12px; font-size: 12px }
+  .contacts a { gap: 5px }
+  .contacts a .icon { width: 14px; height: 14px }
+  .tools { gap: 2px }
+  .place::after { margin-left: 4px }
+  .filters { font-size: 11px; gap: 9px }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
+  a, button { transition: none }
 }
 @media print {
-  .masthead, #copy, .filters, footer, #notice { display: none }
-  .layout { display: block; padding: 0 }
-  .profile { position: static; margin-bottom: 18px }
-  .contacts { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 4px }
-  #papers li, #education { break-inside: avoid }
+  :root, :root[data-theme=dark] { --paper: white; --body: #222; --ink: #111; --quiet: #444; --accent: #222; --rail: 126px; --pad: 0px }
+  .masthead, .art, #copy, .filters, footer, #notice { display: none }
+  #about-me, #news, #education, #papers > li { padding-block: 14px }
+  .profile { width: auto }
+  .profile p { max-width: none }
+  #papers > li, #education { break-inside: avoid }
+  h2, h3 { break-after: avoid }
 }
