@@ -150,16 +150,17 @@ h1 span {
   border-radius: 5px;
 }
 
-/* Dates align across the news and education sections. */
+/* Section headings and education */
 h2 { font-size: 21px }
 html[lang=zh] h2 { letter-spacing: .015em }
-#news, #education { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr) }
-#news, #education { padding-block: 22px 23px; border-top: 1px solid var(--rule) }
-#news h2, #education h2 { align-self: start }
-#news ul, #education ul { display: grid; gap: .5em }
-#news li { display: grid; grid-template-columns: 92px 1fr; align-items: baseline }
-#news time { font-variant-numeric: tabular-nums; color: var(--quiet) }
-#education { padding-block: 25px 32px }
+#education {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  padding-block: 25px 32px;
+  border-top: 1px solid var(--rule);
+}
+#education h2 { align-self: start }
+#education ul { display: grid; gap: .5em }
 #education li > span { display: grid; grid-template-columns: 140px 1fr; align-items: baseline }
 #education strong { font-variant-numeric: tabular-nums }
 
@@ -200,7 +201,7 @@ footer a { gap: 5px }
   .art { width: 27%; top: 1%; bottom: 22% }
   .bar { gap: 28px }
   nav { gap: 22px }
-  #news, #education { padding-block: 24px }
+  #education { padding-block: 24px }
 }
 @media (max-width: 800px) {
   .bar { gap: 19px }
@@ -232,10 +233,8 @@ footer a { gap: 5px }
   .contacts .address { flex-basis: 100% }
   #copy { padding: 8px }
   .contacts a { min-height: 36px }
-  #news, #education { display: block }
-  #news ul, #education ul { margin-top: 12px }
-  #news li { grid-template-columns: 69px 1fr }
-  #news time { font-size: 13px }
+  #education { display: block }
+  #education ul { margin-top: 12px }
   #publications { padding-top: 22px; margin-bottom: 0 }
   #pub-heading { padding-bottom: 13px }
   #papers > li { padding-block: 18px 20px }
@@ -265,7 +264,7 @@ footer a { gap: 5px }
 @media print {
   :root, :root[data-theme=dark] { --paper: white; --body: #222; --ink: #111; --quiet: #444; --accent: #222; --rail: 126px; --pad: 0px }
   .masthead, .art, #copy, .filters, footer, #notice { display: none }
-  #about-me, #news, #education, #papers > li { padding-block: 14px }
+  #about-me, #education, #papers > li { padding-block: 14px }
   .profile { width: auto }
   .profile p { max-width: none }
   #papers > li, #education { break-inside: avoid }
