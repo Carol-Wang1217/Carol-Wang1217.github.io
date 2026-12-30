@@ -10,6 +10,7 @@
   --text: #434345;
   --strong: #303033;
   --subtle: #68686b;
+  --summary: #556177;
   --line: #e7e6e5;
   --link: #873a49;
   --tab: #f6f5f4;
@@ -25,6 +26,7 @@
   --text: #dedddd;
   --strong: #f8f7f7;
   --subtle: #bab9b9;
+  --summary: #b9c7db;
   --line: #3c3b3b;
   --link: #edabb6;
   --tab: #302f2f;
@@ -165,14 +167,22 @@ html[lang=zh] h2 { font-size: 20px; letter-spacing: 0 }
   font-weight: 610;
 }
 [aria-pressed=true] .count { background: var(--text); color: var(--paper) }
-#papers { margin-top: 21px }
-#papers li { margin-top: 21px; line-height: 1.55 }
-h3 { font-size: 15.5px; line-height: 1.5; font-weight: 665; letter-spacing: -.014em; text-wrap: pretty }
-h3 a { font-size: 14px; font-weight: 480; white-space: nowrap; margin-inline-start: 3px }
-.authors, .venue { font-size: 14.5px; margin-top: 5px; text-wrap: pretty }
-.authors strong { white-space: nowrap }
-.venue { font-weight: 540 }
-.venue span { color: var(--subtle); font-weight: 420 }
+#papers {
+  list-style: none;
+  padding: 0;
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 32px clamp(30px, 3.4vw, 54px);
+}
+#papers li { padding: 0; min-width: 0; line-height: 1.5 }
+h3 { font-size: 17px; line-height: 1.4; font-weight: 690; letter-spacing: -.022em; text-wrap: pretty }
+.summary { margin-top: 7px; color: var(--summary); font-size: 14.5px; line-height: 1.55; font-weight: 430; text-wrap: pretty }
+.venue { white-space: nowrap; font-weight: 510 }
+.authors { font-size: 13.5px; color: var(--subtle); margin-top: 9px; line-height: 1.5; text-wrap: pretty }
+.authors strong { white-space: nowrap; font-weight: 640 }
+.paper-link { display: inline-block; margin-top: 7px; font-size: 13.5px; font-weight: 500 }
+#publications + section { margin-top: 36px }
 #news ul, #education ul { margin-top: 12px }
 #news li + li, #education li + li { margin-top: 6px }
 #news time { display: inline-block; width: 5em; color: var(--subtle); font-size: .94em; font-variant-numeric: tabular-nums }
@@ -223,10 +233,11 @@ footer a { display: flex; align-items: center; gap: 4px }
   .filters { gap: 2px }
   .filters button { padding: 8px 9px; font-size: 12px; gap: 5px }
   .count { font-size: 10px; min-width: 17px; padding-inline: 4px }
-  #papers, #papers li { margin-top: 18px }
-  h3 { font-size: 15px }
-  h3 a { font-size: 13.5px }
-  .authors, .venue { font-size: 14px; margin-top: 4px }
+  #papers { margin-top: 18px; gap: 25px }
+  h3 { font-size: 16px }
+  .summary { font-size: 14px; margin-top: 6px }
+  .authors { margin-top: 7px }
+  #publications + section { margin-top: 28px }
 }
 @media (max-width: 366px) {
   .filters button { font-size: 11.5px; padding-inline: 5px }
