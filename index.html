@@ -7,7 +7,7 @@
   <title>Yiqing Wang · 王一晴 | Beihang University</title>
   <link rel="canonical" href="https://carol-wang1217.github.io/">
   <link rel="icon" href="assets/monogram.svg?v=3" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <noscript>
     <style>
       button, .filters { display: none !important }
@@ -109,6 +109,11 @@
           <p class="summary"><span lang="en">STRIDE combines GPU work across batches by sharing model weights while still updating node states after each batch.</span><span lang="zh">STRIDE 让多个批次共享模型参数，使 GPU 能合并跨批次计算，同时逐批更新节点状态。</span></p>
           <div class="byline"><p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Kejie Ma</span>, <span>Chenhao Xie</span>, <span>Qingxiao Sun</span>, <span>Depei Qian</span></p></div>
         </li>
+        <li id="quatten">
+          <h3><span class="paper-title">QuAtten: Semantics-Guided Unified Compilation of Online Quantization and Attention</span>&nbsp;<span class="venue">ASPLOS 2027 <span class="tier">(CCF A)</span></span></h3>
+          <p class="summary"><span lang="en">QuAtten lets the compiler choose where to quantize data and how to schedule attention while preserving the user’s quantization rules.</span><span lang="zh">QuAtten 将量化规则与具体实现分离，让编译器联合决定在哪一步量化数据、如何调度注意力计算。</span></p>
+          <div class="byline"><p class="authors"><span>Kejie Ma</span>, <span>Hailong Yang</span>, <strong>Yiqing Wang</strong>, <span>Qingxiao Sun</span>, <span>Depei Qian</span></p></div>
+        </li>
         <li id="tide" class="first-author">
           <h3><span class="paper-title">Exploiting Temporal Heterogeneity in Distributed Temporal Graph Network Training</span>&nbsp;<span class="venue">PPoPP 2027 <span class="tier">(CCF A)</span></span></h3>
           <p class="summary"><span lang="en">TIDE tracks how dependencies change across events and epochs, relaxing weak ones so more batches run in parallel across GPUs.</span><span lang="zh">TIDE 跟踪批次间依赖随事件流和训练轮次的变化，放宽较弱的依赖约束，让多张 GPU 并行处理更多批次。</span></p>
@@ -133,6 +138,11 @@
           <h3><span class="paper-title">APERTURE: Algorithm-System Co-optimization for Temporal Graph Network Inference</span>&nbsp;<span class="venue">PPoPP 2026 <span class="tier">(CCF A)</span></span></h3>
           <p class="summary"><span lang="en">APERTURE updates node memory in time order and runs neighborhood aggregation for different time steps in parallel.</span><span lang="zh">APERTURE 按时间顺序更新节点记忆，同时让多个时间步的邻居聚合并行执行。</span></p>
           <div class="byline"><p class="authors"><strong>Yiqing Wang</strong>, <span>Hailong Yang</span>, <span>Enze Yu</span>, <span>Qingxiao Sun</span>, <span>Kejie Ma</span>, <span>Kaige Zhang</span>, <span>Chenhao Xie</span>, <span>Depei Qian</span></p> <a class="paper-link" aria-label="Paper · PPoPP 2026" href="https://doi.org/10.1145/3774934.3786450"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </li>
+        <li id="gnnsched">
+          <h3><span class="paper-title">GNNSched: A GNN inference task scheduling framework on GPU</span> <span class="venue journal">Computer&nbsp;Engineering&nbsp;&amp;&nbsp;Science 2024&nbsp;<span class="tier">(CCF T2)</span></span></h3>
+          <p class="summary"><span lang="en">GNNSched uses operator-level memory estimates to group GNN inference tasks that can run together on one GPU.</span><span lang="zh">GNNSched 根据各算子的显存开销估算推理任务所需的显存，把能在同一张 GPU 上并发运行的任务分为一组。</span></p>
+          <div class="byline"><p class="authors"><span>Qingxiao Sun</span>, <span>Yi Liu</span>, <span>Hailong Yang</span>, <strong>Yiqing Wang</strong>, <span>Jie Jia</span>, <span>Zhongzhi Luan</span>, <span>Depei Qian</span></p> <a class="paper-link" aria-label="Paper · Computer Engineering &amp; Science 2024" href="https://doi.org/10.3969/j.issn.1007-130X.2024.01.001"><span lang="en">Paper</span><span lang="zh">论文</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </li>
       </ul>
     </section>

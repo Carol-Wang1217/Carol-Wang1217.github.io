@@ -239,17 +239,23 @@ footer a { gap: 5px }
   #pub-heading { padding-bottom: 13px }
   #papers > li { padding-block: 18px 20px }
   .venue { margin-left: 3px; font-size: 14px }
+  .venue.journal { display: inline-block; max-width: 100%; margin-left: 0; white-space: normal }
+  .journal .tier { white-space: nowrap }
   .paper-link { position: relative; margin-left: 5px }
   .paper-link::after { content: ""; position: absolute; inset: -5px 0 -7px -6px }
   #education li > span { grid-template-columns: 121px 1fr }
   .filters { gap: 12px; font-size: 12px; flex-wrap: wrap }
   footer { font-size: 12.5px }
 }
+@media (max-width: 480px) {
+  .venue.journal { display: block }
+}
 @media (max-width: 395px) {
   #education li > span { grid-template-columns: 1fr }
   #education ul { gap: 14px }
 }
 @media (max-width: 370px) {
+  .venue.journal { font-size: 13px }
   .contacts { column-gap: 12px; font-size: 13px }
   .contacts a { gap: 5px }
   .contacts a .icon { width: 14px; height: 14px }
